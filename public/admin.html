@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Host: Stop That Robot!</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/admin.js"></script>
+</head>
+<body class="admin">
+  <main id="login" class="join" hidden>
+    <div class="join-text"><h1>Host screen</h1><p class="lead">The admin key is in your .env file, or in the terminal where the game started.</p></div>
+    <form id="login-form" class="join-form">
+      <label for="key">Admin key</label>
+      <input id="key" name="key" type="password" autocomplete="off" required>
+      <button type="submit" class="primary">Open</button>
+    </form>
+  </main>
+  <div id="host" hidden>
+    <header class="topbar">
+      <p class="brand">Stop That Robot!</p>
+      <nav class="tabs" aria-label="Host screens">
+        <button type="button" data-tab="join">Join</button>
+        <button type="button" data-tab="scores">Scoreboard</button>
+        <button type="button" data-tab="plans">How it's going</button>
+      </nav>
+      <p id="count" class="score"></p>
+    </header>
+    <main id="view" class="host-view"></main>
+  </div>
+  <div id="toast" class="toast" role="alert" hidden></div>
+</body>
+</html>

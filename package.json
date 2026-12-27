@@ -1,0 +1,12 @@
+{
+  "name": "stop-that-robot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Workshop game: a confident robot proposes plans, players catch the wrong ones before the arm moves.",
+  "type": "module",
+  "engines": { "node": ">=22.9" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test test/*.test.js"
+  }
+}

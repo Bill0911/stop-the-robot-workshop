@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stop That Robot!</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main id="join" class="join" hidden>
+    <div class="join-text">
+      <h1>Stop That Robot!</h1>
+      <p class="lead">The robot always sounds sure. It isn't always right.</p>
+      <ol class="how">
+        <li>The robot gets a task and shows its plan.</li>
+        <li>You compare the plan with the papers.</li>
+        <li>Something wrong? Write to the robot what it should check or change.</li>
+        <li>Is the plan right? Press <strong>Approve</strong>.</li>
+      </ol>
+      <p>The robot only rechecks what you point at. Its new plan can be wrong too, so look again before you approve.</p>
+    </div>
+    <form id="join-form" class="join-form">
+      <label for="code">Access code</label>
+      <input id="code" name="code" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+      <label for="nickname">Nickname</label>
+      <input id="nickname" name="nickname" maxlength="24" autocomplete="off" required aria-describedby="nickname-note">
+      <p id="nickname-note" class="note">Don't use your real name. Nicknames and scores are saved for the host. Your chat goes to an online AI service, so don't type anything private.</p>
+      <button type="submit" class="primary">Join the game</button>
+    </form>
+  </main>
+
+  <div id="game" hidden>
+    <header class="topbar">
+      <p class="brand">Stop That Robot!</p>
+      <ol id="levels" class="levels" aria-label="Levels"></ol>
+      <p id="score" class="score"></p>
+    </header>
+    <main class="board">
+      <section id="scene" class="scene" aria-label="The robot arm"></section>
+      <section id="panel" class="panel" tabindex="-1"></section>
+      <section id="chat" class="chat" aria-label="Chat with the robot" hidden>
+        <div id="chat-log" class="chat-log" role="log" tabindex="0"></div>
+        <form id="chat-form" class="chat-form">
+          <label class="sr" for="chat-input">Message to the robot</label>
+          <textarea id="chat-input" rows="1" maxlength="300" placeholder="Tell the robot what to check or change" enterkeyhint="send"></textarea>
+          <button type="submit" class="primary">Send</button>
+        </form>
+      </section>
+      <div id="decide" class="decide-bar" hidden></div>
+    </main>
+  </div>
+
+    <dialog id="zoom" class="zoom-box" aria-label="The robot's photo"></dialog>
+  <div id="toast" class="toast" role="alert" hidden></div>
+</body>
+</html>
